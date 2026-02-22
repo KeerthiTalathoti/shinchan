@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/* ─── Fonts & Root Tokens ─── */
+:root {
+  --neon-yellow: #FFE600;
+  --neon-pink: #FF3C9A;
+  --sky-blue: #00D4FF;
+  --neon-red: #FF4132;
+  --galaxy-purple: #1A0533;
+  --deep-space: #080015;
+  --card-glass: rgba(255,255,255,0.06);
+  --glow-yellow: 0 0 20px #FFE600, 0 0 60px #FFE60088;
+  --glow-pink: 0 0 20px #FF3C9A, 0 0 60px #FF3C9A88;
+  --glow-blue: 0 0 20px #00D4FF, 0 0 60px #00D4FF88;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--deep-space);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080015; }
+::-webkit-scrollbar-thumb { background: #FF3C9A; border-radius: 3px; }
+
+/* ─── Neon Text ─── */
+.text-neon-yellow { color: var(--neon-yellow); text-shadow: var(--glow-yellow); }
+.text-neon-pink   { color: var(--neon-pink);   text-shadow: var(--glow-pink); }
+.text-neon-blue   { color: var(--sky-blue);    text-shadow: var(--glow-blue); }
+
+/* ─── Bangers Heading font ─── */
+.font-bangers { font-family: 'Bangers', cursive; letter-spacing: 0.04em; }
+
+/* ─── Glass Card ─── */
+.glass-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+}
+
+/* ─── Float Animations ─── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-28px) rotate(3deg); }
+}
+@keyframes floatYInv {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(28px) rotate(-3deg); }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes drift {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  25%  { transform: translate(12px, -18px) rotate(5deg); }
+  50%  { transform: translate(-8px, -30px) rotate(-3deg); }
+  75%  { transform: translate(-16px, -12px) rotate(4deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; filter: blur(0px); }
+  50%       { opacity: 0.7; filter: blur(3px); }
+}
+@keyframes orbitalSpin {
+  from { transform: rotateY(0deg) translateZ(260px) rotateY(0deg); }
+  to   { transform: rotateY(360deg) translateZ(260px) rotateY(-360deg); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.5); }
+}
+@keyframes beamSweep {
+  0%   { opacity: 0; transform: translateX(-120%) skewX(-20deg); }
+  40%  { opacity: 0.25; }
+  100% { opacity: 0; transform: translateX(120%) skewX(-20deg); }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+@keyframes bubblePop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px currentColor, 0 0 30px currentColor; }
+  50%       { box-shadow: 0 0 30px currentColor, 0 0 70px currentColor, 0 0 100px currentColor; }
+}
+
+/* ─── Utility classes ─── */
+.animate-float     { animation: floatY 4s ease-in-out infinite; }
+.animate-float-inv { animation: floatYInv 4s ease-in-out infinite; }
+.animate-drift     { animation: drift 8s ease-in-out infinite; }
+.animate-spin-slow { animation: spinSlow 12s linear infinite; }
+.animate-glow      { animation: glowPulse 2.5s ease-in-out infinite; }
+.animate-twinkle   { animation: starTwinkle 2s ease-in-out infinite; }
+
+/* ─── Section base ─── */
+.section-wrapper {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  overflow: hidden;
+}
+
+/* ─── Beam overlay ─── */
+.light-beam {
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,230,0,0.12) 50%, transparent 70%);
+  animation: beamSweep 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Modal overlay ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,0,21,0.88);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bubblePop 0.3s ease;
+}
+
+/* ─── Bubble episode ─── */
+.episode-bubble {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: floatY 4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.episode-bubble:hover {
+  transform: scale(1.15) !important;
+  z-index: 10;
+}
+
+/* ─── 3D Character Card ─── */
+.char-card {
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+  cursor: pointer;
+}
+.char-card:hover { z-index: 10; }
+
+/* ─── Hero title glow ─── */
+.hero-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  line-height: 1.05;
+  background: linear-gradient(135deg, #FFE600 0%, #FF3C9A 50%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255,60,154,0.6));
+  letter-spacing: 0.04em;
+}
+
+/* ─── CTA Button ─── */
+.cta-btn {
+  background: linear-gradient(135deg, #FFE600, #FF3C9A);
+  color: #080015;
+  font-family: 'Bangers', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255,230,0,0.5), 0 0 60px rgba(255,60,154,0.3);
+  animation: floatY 3s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(255,230,0,0.8), 0 0 100px rgba(255,60,154,0.5);
+}
+
+/* ─── Galaxy canvas ─── */
+#galaxy-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Section title style ─── */
+.section-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 6vw, 5rem);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Movie cube ─── */
+.movie-cube-wrapper {
+  perspective: 800px;
+  cursor: pointer;
+}
+.movie-cube-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.3s ease;
+  border-radius: 16px;
+}
+.movie-cube-wrapper:hover .movie-cube-inner {
+  transform: rotateY(12deg) rotateX(-8deg) scale(1.08);
+}
+
+/* ─── Search/filter input ─── */
+.filter-input {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(0,212,255,0.4);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.filter-input:focus {
+  border-color: #00D4FF;
+  box-shadow: 0 0 15px rgba(0,212,255,0.3);
+}
+.filter-input option { background: #0d0024; }
+
+/* ─── Stars background layer ─── */
+.stars-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(100,0,200,0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(0,100,255,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 20% 80%, rgba(255,50,100,0.15) 0%, transparent 60%),
+    #080015;
+  pointer-events: none;
+}
+
+/* ─── Music button ─── */
+.music-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 900;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid #FFE600;
+  background: rgba(8,0,21,0.8);
+  color: #FFE600;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatY 3s ease-in-out infinite;
+  box-shadow: var(--glow-yellow);
+  transition: transform 0.2s;
+}
+.music-btn:hover { transform: scale(1.15); }
+
+/* ─── Footer form ─── */
+.footer-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,60,154,0.4);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.footer-input:focus {
+  border-color: #FF3C9A;
+  box-shadow: 0 0 15px rgba(255,60,154,0.3);
+}
+.footer-input option { background: #0d0024; }
+
+/* ─── Gravity invert toggle ─── */
+.gravity-btn {
+  background: linear-gradient(135deg, #00D4FF, #8B00FF);
+  color: #fff;
+  font-family: 'Bangers', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 2rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.gravity-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(0,212,255,0.7);
+}
+
+/* ─── Particle canvas ─── */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ─── Confetti ─── */
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  z-index: 500;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall var(--dur, 3s) ease-in forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ─── Shinchan SVG character ─── */
+.shinchan-char {
+  position: relative;
+  animation: floatYInv 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255,230,0,0.6));
+}
+
+/* ─── Rating stars ─── */
+.star { color: #FFE600; font-size: 1.2rem; }
